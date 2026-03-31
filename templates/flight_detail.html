@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flight Details - {{ flight[0] }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        h1 { color: #2c3e50; }
+        table { border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 10px 16px; text-align: left; border: 1px solid #ddd; }
+        th { background: #3498db; color: white; }
+        .available { color: #27ae60; font-weight: bold; }
+        .full { color: #e74c3c; font-weight: bold; }
+        a { color: #3498db; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .back { margin-top: 20px; display: inline-block; }
+    </style>
+</head>
+<body>
+    <h1>Flight Details: {{ flight[0] }}</h1>
+
+    <table>
+        <tr><th>Flight Number</th><td>{{ flight[0] }}</td></tr>
+        <tr><th>Airline</th><td>{{ flight[1] }}</td></tr>
+        <tr><th>Origin</th><td>{{ flight[2] }}</td></tr>
+        <tr><th>Destination</th><td>{{ flight[3] }}</td></tr>
+        <tr><th>Departure Time</th><td>{{ flight[4] }}</td></tr>
+        <tr><th>Departure Date</th><td>{{ flight[5] }}</td></tr>
+        <tr><th>Plane Type</th><td>{{ flight[6] }}</td></tr>
+        <tr><th>Capacity</th><td>{{ flight[7] }}</td></tr>
+        <tr><th>Seats Booked</th><td>{{ booked }}</td></tr>
+        <tr>
+            <th>Available Seats</th>
+            <td class="{{ 'full' if available == 0 else 'available' }}">{{ available }}</td>
+        </tr>
+    </table>
+
+    <a class="back" href="javascript:history.back()">&#8592; Back to search results</a>
+</body>
+</html>
